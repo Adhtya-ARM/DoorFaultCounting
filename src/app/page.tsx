@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Calendar as CalendarIcon } from "lucide-react";
-import dummyData from "./data.json";
 
 /* ============================================================================
    TYPES & MOCK DATA
@@ -12,23 +11,33 @@ interface FaultData {
 }
 
 const CARRIAGE_LIST = [
-  { id: 1, name: "TC1-1" },
-  { id: 2, name: "M1-2" },
-  { id: 3, name: "M2-3" },
-  { id: 4, name: "T1-4" },
-  { id: 5, name: "T2-5" },
-  { id: 6, name: "M1-6" },
-  { id: 7, name: "M2-7" },
-  { id: 8, name: "T3-8" },
-  { id: 9, name: "T1-9" },
-  { id: 10, name: "M1-10" },
-  { id: 11, name: "M2-11" },
-  { id: 12, name: "TC2-12" },
+  { id: 1, name: "Car 1 Status" },
+  { id: 2, name: "Car 2 Status" },
+  { id: 3, name: "Car 3 Status" },
+  { id: 4, name: "Car 4 Status" },
+  { id: 5, name: "Car 5 Status" },
+  { id: 6, name: "Car 6 Status" },
+  { id: 7, name: "Car 7 Status" },
+  { id: 8, name: "Car 8 Status" },
+  { id: 9, name: "Car 9 Status" },
+  { id: 10, name: "Car 10 Status" },
+  { id: 11, name: "Car 11 Status" },
+  { id: 12, name: "Car 12 Status" },
 ];
 
 const MONTH_NAMES = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 const DAYS_OF_WEEK = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -42,15 +51,39 @@ export default function DoorFaultDashboard() {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(new Date().getMonth());
   const [calendarYear, setCalendarYear] = useState(new Date().getFullYear());
+  const [doorFaultData, setDoorFaultData] = useState<any[]>([]);
 
-  // Initialize selectedDate to today on client mount to avoid hydration mismatch
+  // Initialize selectedDate to the CSV date range (25 May to 3 June 2026) on client mount to avoid hydration mismatch
   useEffect(() => {
-    const today = new Date();
-    setSelectedDates([today]);
-    setCalendarMonth(today.getMonth());
-    setCalendarYear(today.getFullYear());
+    const start = new Date(2026, 4, 25); // May is index 4
+    const end = new Date(2026, 5, 3); // June is index 5
+    const tempDates: Date[] = [];
+    const current = new Date(start);
+    while (current.getTime() <= end.getTime()) {
+      tempDates.push(new Date(current));
+      current.setDate(current.getDate() + 1);
+    }
+    setSelectedDates(tempDates);
+    setCalendarMonth(4); // May
+    setCalendarYear(2026);
   }, []);
-  
+
+  // Fetch live JSON data from the GET API (/api/data)
+  useEffect(() => {
+    async function fetchLiveFaults() {
+      try {
+        const res = await fetch("/api/data");
+        if (res.ok) {
+          const data = await res.json();
+          setDoorFaultData(data.data || []);
+        }
+      } catch (error) {
+        console.error("Failed to fetch door faults from API:", error);
+      }
+    }
+    fetchLiveFaults();
+  }, []);
+
   const calendarRef = useRef<HTMLDivElement>(null);
 
   /* ============================================================================
@@ -59,7 +92,10 @@ export default function DoorFaultDashboard() {
   // Close calendar when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (calendarRef.current && !calendarRef.current.contains(event.target as Node)) {
+      if (
+        calendarRef.current &&
+        !calendarRef.current.contains(event.target as Node)
+      ) {
         setIsCalendarOpen(false);
       }
     }
@@ -72,25 +108,28 @@ export default function DoorFaultDashboard() {
      ============================================================================ */
   const faults = useMemo(() => {
     const result: FaultData = {};
-    selectedDates.forEach(date => {
+    selectedDates.forEach((date) => {
       const yyyy = date.getFullYear();
-      const mm = String(date.getMonth() + 1).padStart(2, '0');
-      const dd = String(date.getDate()).padStart(2, '0');
+      const mm = String(date.getMonth() + 1).padStart(2, "0");
+      const dd = String(date.getDate()).padStart(2, "0");
       const dateStr = `${yyyy}-${mm}-${dd}`;
 
-      const dayData = dummyData.find((d: any) => d.tanggal === dateStr);
-      if (dayData) {
-        dayData.data.forEach((car: any) => {
-          car.doors.forEach((faultCount: number, index: number) => {
-            const doorLabel = `D${index + 1}`;
-            const key = `${car.label}_${doorLabel}`;
-            result[key] = (result[key] || 0) + faultCount;
-          });
+      const dayData = doorFaultData.find((d: any) => d.date === dateStr);
+      if (dayData && dayData.cars) {
+        dayData.cars.forEach((car: any) => {
+          const carriageName = `Car ${car.car_number} Status`;
+          if (car.doors) {
+            car.doors.forEach((door: any) => {
+              const doorLabel = `Door ${door.door_number}`;
+              const key = `${carriageName}_${doorLabel}`;
+              result[key] = (result[key] || 0) + door.status;
+            });
+          }
         });
       }
     });
     return result;
-  }, [selectedDates]);
+  }, [selectedDates, doorFaultData]);
 
   const getFaultCount = (carriageName: string, doorLabel: string) => {
     return faults[`${carriageName}_${doorLabel}`] || 0;
@@ -134,24 +173,24 @@ export default function DoorFaultDashboard() {
   };
 
   const isDateSelected = (date: Date) => {
-    return selectedDates.some(d => isSameDay(d, date));
+    return selectedDates.some((d) => isSameDay(d, date));
   };
 
   const selectDate = (date: Date) => {
-    setSelectedDates(prev => {
-      const exists = prev.some(d => isSameDay(d, date));
-      
+    setSelectedDates((prev) => {
+      const exists = prev.some((d) => isSameDay(d, date));
+
       if (prev.length === 1 && !exists) {
         // Range selection between the 1 existing date and the clicked date
         const start = prev[0];
         const end = date;
-        
+
         const startTime = Math.min(start.getTime(), end.getTime());
         const endTime = Math.max(start.getTime(), end.getTime());
-        
+
         const tempDates: Date[] = [];
         let current = new Date(startTime);
-        
+
         while (current.getTime() <= endTime) {
           tempDates.push(new Date(current));
           current.setDate(current.getDate() + 1);
@@ -160,7 +199,7 @@ export default function DoorFaultDashboard() {
       } else {
         // Standard toggle behavior (manual select/deselect)
         if (exists) {
-          return prev.filter(d => !isSameDay(d, date));
+          return prev.filter((d) => !isSameDay(d, date));
         } else {
           return [...prev, date];
         }
@@ -230,15 +269,21 @@ export default function DoorFaultDashboard() {
 
   return (
     <div className="min-h-screen bg-[#070b13] text-slate-100 flex flex-col font-sans p-4 md:p-6 transition-all duration-300">
-      
       {/* HEADER SECTION */}
       <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 select-none">
-        
         {/* Left Side: Logo & Title */}
         <div className="flex items-center gap-3">
           <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#111f37] border border-[#1e345e] shadow-md transition-transform hover:scale-105 active:scale-95 duration-200">
             {/* Custom elegant Door Icon */}
-            <svg className="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              className="w-5 h-5 text-blue-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <rect x="3" y="3" width="18" height="18" rx="2" />
               <path d="M9 3v18" />
               <circle cx="16" cy="12" r="1.5" fill="currentColor" />
@@ -251,22 +296,31 @@ export default function DoorFaultDashboard() {
 
         {/* Right Side: Inputs */}
         <div className="flex items-center gap-3 w-full sm:w-auto relative">
-          
           {/* Calendar Picker Trigger */}
           <div className="relative" ref={calendarRef}>
             <button
               onClick={() => {
                 setIsCalendarOpen(!isCalendarOpen);
                 if (!isCalendarOpen && selectedDates.length > 0) {
-                  setCalendarMonth(selectedDates[selectedDates.length - 1].getMonth());
-                  setCalendarYear(selectedDates[selectedDates.length - 1].getFullYear());
+                  setCalendarMonth(
+                    selectedDates[selectedDates.length - 1].getMonth(),
+                  );
+                  setCalendarYear(
+                    selectedDates[selectedDates.length - 1].getFullYear(),
+                  );
                 }
               }}
               className="flex items-center gap-2 px-3 py-2 bg-[#0d1627] hover:bg-[#121f37] active:bg-[#0d1627] border border-[#1d355f] rounded-lg text-sm text-[#8ba5ce] font-medium transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-blue-500 shadow-sm cursor-pointer min-w-[140px] justify-between"
             >
               <span className="flex items-center gap-2">
                 <CalendarIcon className="w-4 h-4 text-blue-900" />
-                <span className={selectedDates.length > 0 ? "text-slate-500 " : "text-[#4d6a97]"}>
+                <span
+                  className={
+                    selectedDates.length > 0
+                      ? "text-slate-500 "
+                      : "text-[#4d6a97]"
+                  }
+                >
                   {getFormattedSelectedDate()}
                 </span>
               </span>
@@ -287,15 +341,24 @@ export default function DoorFaultDashboard() {
             {/* Premium Floating Calendar Dropdown */}
             {isCalendarOpen && (
               <div className="absolute right-0 mt-2 z-50 bg-white text-slate-800 shadow-2xl rounded-2xl p-4 border border-slate-200 w-80 animate-in fade-in slide-in-from-top-2 duration-150">
-                
                 {/* Calendar Header */}
                 <div className="flex items-center justify-between mb-4">
                   <button
                     onClick={handlePrevMonth}
                     className="p-1 hover:bg-slate-100 rounded-full transition-colors duration-150 focus:outline-none"
                   >
-                    <svg className="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                    <svg
+                      className="w-5 h-5 text-slate-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M15 19l-7-7 7-7"
+                      />
                     </svg>
                   </button>
 
@@ -306,10 +369,12 @@ export default function DoorFaultDashboard() {
                       className="font-bold text-slate-800 text-sm md:text-base bg-transparent outline-none cursor-pointer hover:bg-slate-100 rounded p-1 transition-colors"
                     >
                       {MONTH_NAMES.map((month, idx) => (
-                        <option key={month} value={idx}>{month}</option>
+                        <option key={month} value={idx}>
+                          {month}
+                        </option>
                       ))}
                     </select>
-                    
+
                     <select
                       value={calendarYear}
                       onChange={(e) => setCalendarYear(Number(e.target.value))}
@@ -318,7 +383,9 @@ export default function DoorFaultDashboard() {
                       {Array.from({ length: 30 }, (_, i) => {
                         const year = 2000 + i; // 2000 to 2100
                         return (
-                          <option key={year} value={year}>{year}</option>
+                          <option key={year} value={year}>
+                            {year}
+                          </option>
                         );
                       })}
                     </select>
@@ -328,8 +395,18 @@ export default function DoorFaultDashboard() {
                     onClick={handleNextMonth}
                     className="p-1 hover:bg-slate-100 rounded-full transition-colors duration-150 focus:outline-none"
                   >
-                    <svg className="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    <svg
+                      className="w-5 h-5 text-slate-600"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M9 5l7 7-7 7"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -337,7 +414,10 @@ export default function DoorFaultDashboard() {
                 {/* Day Labels */}
                 <div className="grid grid-cols-7 gap-1 text-center mb-1">
                   {DAYS_OF_WEEK.map((day) => (
-                    <span key={day} className="text-[11px] font-bold text-slate-400 py-1 uppercase tracking-wider">
+                    <span
+                      key={day}
+                      className="text-[11px] font-bold text-slate-400 py-1 uppercase tracking-wider"
+                    >
                       {day}
                     </span>
                   ))}
@@ -345,96 +425,118 @@ export default function DoorFaultDashboard() {
 
                 {/* Days Grid */}
                 <div className="grid grid-cols-7 gap-1">
-                  {generateCalendarDays().map(({ day, isCurrentMonth, date }, idx) => {
-                    const selected = isDateSelected(date);
-                    return (
-                      <button
-                        key={idx}
-                        onClick={() => selectDate(date)}
-                        className={`
+                  {generateCalendarDays().map(
+                    ({ day, isCurrentMonth, date }, idx) => {
+                      const selected = isDateSelected(date);
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => selectDate(date)}
+                          className={`
                           relative py-1.5 text-xs font-semibold rounded-full flex items-center justify-center w-8 h-8 mx-auto transition-all duration-150 focus:outline-none cursor-pointer
                           ${!isCurrentMonth && !selected ? "text-slate-300 font-normal" : ""}
-                          ${selected 
-                            ? "bg-gradient-to-br from-blue-700 to-indigo-900 text-white shadow-[0_0_10px_rgba(16,185,129,0.35)] scale-110 border-0" 
-                            : isCurrentMonth ? "text-slate-800 hover:bg-slate-100" : "hover:bg-slate-50"}
+                          ${
+                            selected
+                              ? "bg-gradient-to-br from-blue-700 to-indigo-900 text-white shadow-[0_0_10px_rgba(16,185,129,0.35)] scale-110 border-0"
+                              : isCurrentMonth
+                                ? "text-slate-800 hover:bg-slate-100"
+                                : "hover:bg-slate-50"
+                          }
                         `}
-                      >
-                        {day}
-                        {selected && (
-                          <div className="absolute inset-0 rounded-full bg-emerald-400/20 animate-ping"></div>
-                        )}
-                      </button>
-                    );
-                  })}
+                        >
+                          {day}
+                          {selected && (
+                            <div className="absolute inset-0 rounded-full bg-emerald-400/20 animate-ping"></div>
+                          )}
+                        </button>
+                      );
+                    },
+                  )}
                 </div>
               </div>
             )}
           </div>
 
           {/* Selected Dates Range Display */}
-          {selectedDates.length > 0 && (() => {
-            const sorted = [...selectedDates].sort((a, b) => a.getTime() - b.getTime());
-            const first = sorted[0];
-            const last = sorted[sorted.length - 1];
-            const formatDate = (d: Date) => {
-              const dd = String(d.getDate()).padStart(2, "0");
-              const mm = String(d.getMonth() + 1).padStart(2, "0");
-              const yyyy = d.getFullYear();
-              return `${dd}/${mm}/${yyyy}`;
-            };
-            const isSingle = sorted.length === 1;
+          {selectedDates.length > 0 &&
+            (() => {
+              const sorted = [...selectedDates].sort(
+                (a, b) => a.getTime() - b.getTime(),
+              );
+              const first = sorted[0];
+              const last = sorted[sorted.length - 1];
+              const formatDate = (d: Date) => {
+                const dd = String(d.getDate()).padStart(2, "0");
+                const mm = String(d.getMonth() + 1).padStart(2, "0");
+                const yyyy = d.getFullYear();
+                return `${dd}/${mm}/${yyyy}`;
+              };
+              const isSingle = sorted.length === 1;
 
-            return (
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-[#0d1627]/80 border border-[#1d355f] rounded-lg">
-                <span className="text-[10px] font-semibold text-[#4d6a97] uppercase tracking-wider whitespace-nowrap mr-1">
-                  Active:
-                </span>
-                <div className="flex items-center gap-1.5 flex-nowrap">
-                  {/* First Date Chip */}
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-900/40 border border-blue-600/40 text-[11px] font-medium text-white whitespace-nowrap">
-                    {formatDate(first)}
+              return (
+                <div className="flex items-center gap-2 px-3 py-1.5 bg-[#0d1627]/80 border border-[#1d355f] rounded-lg">
+                  <span className="text-[10px] font-semibold text-[#4d6a97] uppercase tracking-wider whitespace-nowrap mr-1">
+                    Active:
                   </span>
-
-                  {/* Arrow & Last Date (only if multi-select) */}
-                  {!isSingle && (
-                    <>
-                      <span className="text-[#4d6a97] text-xs font-bold">→</span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-900/40 border border-blue-600/40 text-[11px] font-medium text-white whitespace-nowrap">
-                        {formatDate(last)}
-                      </span>
-                    </>
-                  )}
-
-                  {/* Date count badge */}
-                  {sorted.length > 2 && (
-                    <span className="text-[10px] text-[#4d6a97] font-semibold whitespace-nowrap">
-                      ({sorted.length} dates)
+                  <div className="flex items-center gap-1.5 flex-nowrap">
+                    {/* First Date Chip */}
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-900/40 border border-blue-600/40 text-[11px] font-medium text-white whitespace-nowrap">
+                      {formatDate(first)}
                     </span>
-                  )}
-                </div>
-              </div>
-            );
-          })()}
 
+                    {/* Arrow & Last Date (only if multi-select) */}
+                    {!isSingle && (
+                      <>
+                        <span className="text-[#4d6a97] text-xs font-bold">
+                          →
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-900/40 border border-blue-600/40 text-[11px] font-medium text-white whitespace-nowrap">
+                          {formatDate(last)}
+                        </span>
+                      </>
+                    )}
+
+                    {/* Date count badge */}
+                    {sorted.length > 2 && (
+                      <span className="text-[10px] text-[#4d6a97] font-semibold whitespace-nowrap">
+                        ({sorted.length} dates)
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
         </div>
       </header>
 
       {/* MAIN CONTENT GRID OF 12 CARS */}
       <main className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 flex-1 pb-6">
         {carriagesList.map((car) => {
-          
           // Check if any door in this carriage has active faults
-          const doorLabels = ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"];
-          const hasAnyFaults = doorLabels.some(label => getFaultCount(car.name, label) > 0);
+          const doorLabels = [
+            "Door 1",
+            "Door 2",
+            "Door 3",
+            "Door 4",
+            "Door 5",
+            "Door 6",
+            "Door 7",
+            "Door 8",
+          ];
+          const hasAnyFaults = doorLabels.some(
+            (label) => getFaultCount(car.name, label) > 0,
+          );
 
           return (
             <div
               key={car.id}
               className={`
                 flex flex-col rounded-2xl bg-[#0f192b]/95 border transition-all duration-300 shadow-md group
-                ${hasAnyFaults 
-                  ? "border-[#2c4b82] shadow-[0_4px_20px_rgba(59,130,246,0.06)] hover:border-blue-500/40" 
-                  : "border-[#15243e] hover:border-[#1e3458]"}
+                ${
+                  hasAnyFaults
+                    ? "border-[#2c4b82] shadow-[0_4px_20px_rgba(59,130,246,0.06)] hover:border-blue-500/40"
+                    : "border-[#15243e] hover:border-[#1e3458]"
+                }
               `}
             >
               {/* Carriage Header */}
@@ -453,24 +555,30 @@ export default function DoorFaultDashboard() {
                       key={label}
                       className={`
                         relative bg-[#070b14]/90 border rounded-xl p-1.5 flex flex-col justify-between transition-all duration-200 select-none aspect-[4/5]
-                        ${isFaulty 
-                          ? "border-blue-500/45 shadow-[0_0_12px_rgba(59,130,246,0.18)]" 
-                          : "border-[#152643]"}
+                        ${
+                          isFaulty
+                            ? "border-blue-500/45 shadow-[0_0_12px_rgba(59,130,246,0.18)]"
+                            : "border-[#152643]"
+                        }
                       `}
                     >
                       {/* Door Identifier */}
-                      <span className={`
+                      <span
+                        className={`
                         text-[8px] font-bold tracking-wider
                         ${isFaulty ? "text-blue-300" : "text-[#4d6a97]"}
-                      `}>
+                      `}
+                      >
                         {label}
                       </span>
 
                       {/* Fault Number Display (from API / dummy data) */}
-                      <span className={`
+                      <span
+                        className={`
                         text-2xl font-bold text-center flex-1 flex items-center justify-center transition-all duration-300
                         ${isFaulty ? "text-white scale-110 drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]" : "text-slate-400"}
-                      `}>
+                      `}
+                      >
                         {count}
                       </span>
                     </div>

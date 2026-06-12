@@ -1,0 +1,1122 @@
+{
+  "success": true,
+  "message": "Door fault data loaded",
+  "data": [
+    {
+      "date": "2026-05-25",
+      "cars": [
+        {
+          "car_number": 1,
+          "doors": [
+            {
+              "door_number": 1,
+              "status": 2
+            },
+            {
+              "door_number": 2,
+              "status": 3
+            },
+            {
+                "door_number": 3,
+                "status": 5
+            },
+            {
+                "door_number": 4,
+                "status": 6
+            },
+            {
+                "door_number": 5,
+                "status": 3
+            },
+            {
+                "door_number": 6,
+                "status": 2
+            },
+            {
+                "door_number": 7,
+                "status": 1
+            },
+            {
+                "door_number": 8,
+                "status": 0
+            }
+          ]
+        },
+        {
+          "car_number": 2,
+          "doors": [
+            {
+              "door_number": 1,
+              "status": 0
+            },{
+                "door_number": 2,
+                "status": 0
+            },{
+                "door_number": 3,
+                "status": 0
+            },{
+                "door_number": 4,
+                "status": 0
+            },{
+                "door_number": 5,
+                "status": 2
+            },{
+                "door_number": 6,
+                "status": 3
+            },{
+                "door_number": 7,
+                "status": 5
+            },{
+                "door_number": 8,
+                "status": 6
+            }
+          ]
+        },
+        {
+        "car_number": 3,
+        "doors": [
+            {
+                "door_number": 1,
+                "status": 1
+            },{
+                "door_number": 2,
+                "status": 2
+            },{
+                "door_number": 3,
+                "status": 3
+            },{
+                "door_number": 4,
+                "status": 4
+            },{
+                "door_number": 5,
+                "status": 5
+            },{
+                "door_number": 6,
+                "status": 6
+            },{
+                "door_number": 7,
+                "status": 7
+            },{
+                "door_number": 8,
+                "status": 8
+            }
+            ]
+        },
+        {
+        "car_number": 4,
+        "doors": [
+            {
+                "door_number": 1,
+                "status": 1
+            },{
+                "door_number": 2,
+                "status": 2
+            },{
+                "door_number": 3,
+                "status": 3
+            },{
+                "door_number": 4,
+                "status": 4
+            },{
+                "door_number": 5,
+                "status": 5
+            },{
+                "door_number": 6,
+                "status": 6
+            },{
+                "door_number": 7,
+                "status": 7
+            },{
+                "door_number": 8,
+                "status": 8
+            }
+            ]
+        },
+        {
+            "car_number": 5,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+            ]
+        },
+        {
+            "car_number": 6,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+            ]
+        },
+        {
+            "car_number": 7,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+            ]
+        },
+        {
+            "car_number": 8,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+            ]
+        },
+        {
+            "car_number": 9,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+            ]
+        },
+        {
+            "car_number": 10,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+            ]
+        },
+        {
+            "car_number": 11,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+            ]
+        },
+        {
+            "car_number": 12,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+            ]
+        }
+      ]
+    },
+    {
+        "date": "2026-05-26",
+        "cars": [
+            {
+                "car_number": 1,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 2
+                    },
+                    {
+                        "door_number": 2,
+                        "status": 3
+                    },
+                    {
+                        "door_number": 3,
+                        "status": 5
+                    },
+                    {
+                        "door_number": 4,
+                        "status": 6
+                    },
+                    {
+                        "door_number": 5,
+                        "status": 3
+                    },
+                    {
+                        "door_number": 6,
+                        "status": 2
+                    },
+                    {
+                        "door_number": 7,
+                        "status": 1
+                    },
+                    {
+                        "door_number": 8,
+                        "status": 0
+                    }
+                ]
+            },
+            {
+                "car_number": 2,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 0
+                    },{
+                        "door_number": 2,
+                        "status": 0
+                    },{
+                        "door_number": 3,
+                        "status": 0
+                    },{
+                        "door_number": 4,
+                        "status": 0
+                    },{
+                        "door_number": 5,
+                        "status": 2
+                    },{
+                        "door_number": 6,
+                        "status": 3
+                    },{
+                        "door_number": 7,
+                        "status": 5
+                    },{
+                        "door_number": 8,
+                        "status": 6
+                    }
+                ]
+            },
+            {
+            "car_number": 3,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+                ]
+            },
+            {
+            "car_number": 4,
+            "doors": [
+                {
+                    "door_number": 1,
+                    "status": 1
+                },{
+                    "door_number": 2,
+                    "status": 2
+                },{
+                    "door_number": 3,
+                    "status": 3
+                },{
+                    "door_number": 4,
+                    "status": 4
+                },{
+                    "door_number": 5,
+                    "status": 5
+                },{
+                    "door_number": 6,
+                    "status": 6
+                },{
+                    "door_number": 7,
+                    "status": 7
+                },{
+                    "door_number": 8,
+                    "status": 8
+                }
+                ]
+            },
+            {
+                "car_number": 5,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 6,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 7,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 8,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 9,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 10,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 11,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 12,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "date": "2026-05-27",
+        "cars": [
+            {
+                "car_number": 1,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 2
+                    },
+                    {
+                        "door_number": 2,
+                        "status": 3
+                    },
+                    {
+                        "door_number": 3,
+                        "status": 5
+                    },
+                    {
+                        "door_number": 4,
+                        "status": 6
+                    },
+                    {
+                        "door_number": 5,
+                        "status": 3
+                    },
+                    {
+                        "door_number": 6,
+                        "status": 2
+                    },
+                    {
+                        "door_number": 7,
+                        "status": 1
+                    },
+                    {
+                        "door_number": 8,
+                        "status": 0
+                    }
+                ]
+            },
+            {
+                "car_number": 2,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 0
+                    },{
+                        "door_number": 2,
+                        "status": 0
+                    },{
+                        "door_number": 3,
+                        "status": 0
+                    },{
+                        "door_number": 4,
+                        "status": 0
+                    },{
+                        "door_number": 5,
+                        "status": 2
+                    },{
+                        "door_number": 6,
+                        "status": 3
+                    },{
+                        "door_number": 7,
+                        "status": 5
+                    },{
+                        "door_number": 8,
+                        "status": 6
+                    }
+                ]
+            },
+            {
+                "car_number": 3,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 4,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 5,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 6,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 7,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 8,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 9,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 10,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 11,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            },
+            {
+                "car_number": 12,
+                "doors": [
+                    {
+                        "door_number": 1,
+                        "status": 1
+                    },{
+                        "door_number": 2,
+                        "status": 2
+                    },{
+                        "door_number": 3,
+                        "status": 3
+                    },{
+                        "door_number": 4,
+                        "status": 4
+                    },{
+                        "door_number": 5,
+                        "status": 5
+                    },{
+                        "door_number": 6,
+                        "status": 6
+                    },{
+                        "door_number": 7,
+                        "status": 7
+                    },{
+                        "door_number": 8,
+                        "status": 8
+                    }
+                ]
+            }
+        ]
+    }
+]
+}
